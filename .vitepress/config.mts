@@ -118,6 +118,8 @@ export default defineConfig({
   title: 'Праксор',
   titleTemplate: ':title — Праксор',
   appearance: false,
+  // отступ при переходе к якорю: под шапкой 60px, как scroll-margin-top у заголовков статей
+  scrollOffset: 84,
   description: '',
 
   head: [
@@ -225,11 +227,10 @@ export default defineConfig({
     templateSvgPath: path.resolve(__dirname, 'og-template.svg'),
     // resvg не умеет выбирать толщину у вариативного шрифта, поэтому Geist — статические файлы из пакета geist
     svgFontBuffers: [
-      path.join(GEIST, 'Geist-Medium.ttf'),
-      path.join(GEIST, 'Geist-SemiBold.ttf'),
+      path.join(GEIST, 'Geist-Regular.ttf'),
       path.resolve(__dirname, 'fonts/JetBrainsMono.ttf'),
     ].map((f) => fs.readFileSync(f)),
-    maxCharactersPerLine: 27,
+    maxCharactersPerLine: 28,
     category: { byCustomGetter: (page) => (page.link === '/' ? 'AI SDLC-КОНСАЛТИНГ' : 'МАТЕРИАЛЫ') },
   }),
 })
