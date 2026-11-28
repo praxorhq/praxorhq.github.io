@@ -10,27 +10,24 @@ const props = defineProps<{ landingVersion: string }>()
 
 const WEBHOOK = 'https://hook.eu1.make.com/vnnuiexjx76j3f51vrftbgwtefeoscce'
 
-const error = ref('')
+const sendError = ref('')
 const sent = ref(false)
 
 const defaultValues: LeadInput = { intent: 'Диагностика', name: '', company: '', contact: '', note: '' }
 
 const form = useForm({
   defaultValues,
+  // обязательные поля проверяет браузер (required), схема — последний рубеж и типы
   validators: { onSubmit: leadSchema },
-  onSubmitInvalid: ({ formApi }) => {
-    const issue = Object.values(formApi.state.fieldMeta).flatMap((m) => m?.errors ?? [])[0]
-    error.value = typeof issue === 'string' ? issue : issue?.message ?? 'Проверьте поля формы.'
-  },
   onSubmit: async ({ value }) => {
-    error.value = ''
+    sendError.value = ''
     const lead = leadSchema.parse(value) // валидатор формы не применяет trim, берём выход схемы
     const payload = toPayload(lead, { pageUrl: location.href, landingVersion: props.landingVersion, utm: storedUtm() })
     if (await send(JSON.stringify(payload))) {
       window.ym?.(METRIKA_ID, 'reachGoal', 'lead', { request_type: lead.intent })
       sent.value = true
     } else {
-      error.value = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите на hello@praxor.ru.'
+      sendError.value = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите на hello@praxor.ru.'
     }
   },
 })
@@ -73,7 +70,7 @@ async function send(body: string): Promise<boolean> {
             <div style="font-size: 28px; font-weight: 400; letter-spacing: -0.7px; margin-top: 18px;">Заявка отправлена</div>
             <p style="font-size: 16px; line-height: 1.6; color: #3A4149; margin: 14px 0 0;">Свяжемся в течение одного рабочего дня. Если удобнее сразу написать — <a href="mailto:hello@praxor.ru">hello@praxor.ru</a>.</p>
           </div>
-          <form v-else novalidate @submit.prevent="form.handleSubmit()">
+          <form v-else @submit.prevent="form.handleSubmit()">
             <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; color: #8B939C;">Оставить заявку</div>
             <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: #8B939C; margin-top: 32px;">Что вам нужно</div>
             <div style="margin-top: 12px;">
@@ -91,7 +88,7 @@ async function send(body: string): Promise<boolean> {
                 <span style="display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: #8B939C; margin-bottom: 8px;">Имя</span>
                 <form.Field name="name">
                   <template #default="{ field }">
-                    <input :name="field.name" :value="field.state.value" autocomplete="name" placeholder="Как к вам обращаться" :aria-invalid="field.state.meta.errors.length > 0" @input="field.handleChange(($event.target as HTMLInputElement).value)" @blur="field.handleBlur" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #0E1116; border-radius: 0; padding: 8px 0; font-size: 16px; color: #0E1116; outline: none;" />
+                    <input class="lead-input" :name="field.name" :value="field.state.value" required autocomplete="name" placeholder="Как к вам обращаться" :aria-invalid="field.state.meta.errors.length > 0" @input="field.handleChange(($event.target as HTMLInputElement).value)" @blur="field.handleBlur" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #0E1116; border-radius: 0; padding: 8px 0; font-size: 16px; color: #0E1116; outline: none;" />
                   </template>
                 </form.Field>
               </label>
@@ -99,7 +96,7 @@ async function send(body: string): Promise<boolean> {
                 <span style="display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: #8B939C; margin-bottom: 8px;">Компания и ваша роль</span>
                 <form.Field name="company">
                   <template #default="{ field }">
-                    <input :name="field.name" :value="field.state.value" autocomplete="organization" placeholder="Например: финтех, 120 разработчиков, CTO" :aria-invalid="field.state.meta.errors.length > 0" @input="field.handleChange(($event.target as HTMLInputElement).value)" @blur="field.handleBlur" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #0E1116; border-radius: 0; padding: 8px 0; font-size: 16px; color: #0E1116; outline: none;" />
+                    <input class="lead-input" :name="field.name" :value="field.state.value" autocomplete="organization" placeholder="Например: финтех, 120 разработчиков, CTO" :aria-invalid="field.state.meta.errors.length > 0" @input="field.handleChange(($event.target as HTMLInputElement).value)" @blur="field.handleBlur" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #0E1116; border-radius: 0; padding: 8px 0; font-size: 16px; color: #0E1116; outline: none;" />
                   </template>
                 </form.Field>
               </label>
@@ -107,7 +104,7 @@ async function send(body: string): Promise<boolean> {
                 <span style="display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: #8B939C; margin-bottom: 8px;">Email или Telegram</span>
                 <form.Field name="contact">
                   <template #default="{ field }">
-                    <input :name="field.name" :value="field.state.value" autocomplete="email" placeholder="для связи" :aria-invalid="field.state.meta.errors.length > 0" @input="field.handleChange(($event.target as HTMLInputElement).value)" @blur="field.handleBlur" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #0E1116; border-radius: 0; padding: 8px 0; font-size: 16px; color: #0E1116; outline: none;" />
+                    <input class="lead-input" :name="field.name" :value="field.state.value" required autocomplete="email" placeholder="для связи" :aria-invalid="field.state.meta.errors.length > 0" @input="field.handleChange(($event.target as HTMLInputElement).value)" @blur="field.handleBlur" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #0E1116; border-radius: 0; padding: 8px 0; font-size: 16px; color: #0E1116; outline: none;" />
                   </template>
                 </form.Field>
               </label>
@@ -120,8 +117,10 @@ async function send(body: string): Promise<boolean> {
                 </form.Field>
               </label>
             </div>
-            <div v-if="error" aria-live="polite" style="margin-top: 24px; border-left: 3px solid #B45309; padding: 12px 0 12px 15px; font-size: 14px; line-height: 1.5; color: #0E1116;">{{ error }}</div>
             <button type="submit" class="cta-dark" style="width: 100%; margin-top: 32px; background: #0E1116; color: #FBFAF8; border: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 17px 24px; cursor: pointer;">{{ sending ? 'Отправляем…' : 'Отправить заявку' }}</button>
+            <div aria-live="polite">
+              <div v-if="sendError" style="margin-top: 16px; border-left: 3px solid #B45309; padding: 12px 0 12px 15px; font-size: 14px; line-height: 1.5; color: #0E1116;">{{ sendError }}</div>
+            </div>
             <div style="font-size: 13px; line-height: 1.5; color: #5B646E; margin-top: 14px;">Отправляя форму, вы соглашаетесь на обработку контактных данных для связи по вашему запросу.</div>
           </form>
         </div>
