@@ -8,7 +8,6 @@
     "preview": "vitepress preview"
   },
   "devDependencies": {
-    "@hywax/vitepress-yandex-metrika": "^1.0.0",
     "@nolebase/vitepress-plugin-og-image": "^2.21.1",
     "geist": "^1.9.2",
     "gray-matter": "^4.0.3",

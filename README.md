@@ -25,6 +25,6 @@ pnpm preview  # просмотр сборки
 - `feed.xml` — RSS, [vitepress-plugin-rss](https://github.com/ATQQ/sugar-blog/tree/master/packages/vitepress-plugin-rss).
 - `llms.txt`, `llms-full.txt` и markdown-версии статей — [vitepress-plugin-llms](https://github.com/okineadev/vitepress-plugin-llms).
 - Картинки превью `og-index.png` — [@nolebase/vitepress-plugin-og-image](https://nolebase-integrations.ayaka.io/pages/en/integrations/vitepress-plugin-og-image/) по шаблону `.vitepress/og-template.svg`.
-- Яндекс Метрика — [@hywax/vitepress-yandex-metrika](https://github.com/hywax/vitepress-yandex-metrika), только в продакшен-сборке.
+- Яндекс Метрика: счётчик вставляется в HTML при сборке (`transformHtml`), переходы между страницами считает `.vitepress/theme/metrika.ts`. В `pnpm dev` счётчика нет.
 
 Деплой: GitHub Actions (`.github/workflows/deploy.yml`) публикует `.vitepress/dist` в GitHub Pages при пуше в `main`.

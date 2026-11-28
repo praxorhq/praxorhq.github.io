@@ -4,8 +4,7 @@ import Layout from './Layout.vue'
 import Catalog from './components/Catalog.vue'
 import ReadinessCheck from './components/ReadinessCheck.vue'
 import { rememberUtm } from './utm'
-import { yandexMetrika } from '@hywax/vitepress-yandex-metrika'
-import { METRIKA_ID } from '../site'
+import { trackPageViews } from './metrika'
 import './style.css'
 
 export default {
@@ -14,15 +13,9 @@ export default {
     // компоненты, которые вставляются прямо в markdown статей
     app.component('Catalog', Catalog)
     app.component('ReadinessCheck', ReadinessCheck)
-    if (inBrowser) rememberUtm()
-    // в dev-режиме просмотры не отправляем
-    if (inBrowser && import.meta.env.PROD) {
-      yandexMetrika(router, {
-        counter: {
-          id: METRIKA_ID,
-          initParams: { webvisor: true, clickmap: true, ecommerce: 'dataLayer', accurateTrackBounce: true, trackLinks: true },
-        },
-      })
+    if (inBrowser) {
+      rememberUtm()
+      trackPageViews(router)
     }
   },
 } satisfies Theme

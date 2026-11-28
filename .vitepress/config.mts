@@ -6,7 +6,7 @@ import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
 import llmstxt from 'vitepress-plugin-llms'
 import { RssPlugin } from 'vitepress-plugin-rss'
 import { buildEndGenerateOpenGraphImages } from '@nolebase/vitepress-plugin-og-image/vitepress'
-import { SITE, CATALOG, type ArticleMeta } from './site'
+import { SITE, CATALOG, METRIKA_ID, type ArticleMeta } from './site'
 
 // пакет geist не экспортирует файлы шрифтов через exports, берём их прямо из node_modules
 const GEIST = path.resolve(__dirname, '../node_modules/geist/dist/fonts/geist-sans')
@@ -23,6 +23,23 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
   { text: 'Компания', items: [{ text: HOME_OG_TITLE, link: '/' }, item(HUB)] },
   ...CATALOG.map(([text, slugs]) => ({ text, items: slugs.map(item) })),
 ]
+
+// Счётчик Метрики вставляем в HTML при сборке, а не через head: теги из head
+// VitePress пересобирает на клиенте и мог бы выполнить init повторно.
+// Просмотры при переходах между страницами считает theme/metrika.ts.
+const METRIKA = `<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}', 'ym');
+
+    ym(${METRIKA_ID}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>`
+// noscript — в начале body: в head его <div> при разборе HTML без JS (так разбирает
+// rehype в og-image) выносится наружу, и пиксель срабатывает у всех
+const METRIKA_NOSCRIPT = `<noscript><div><img src="https://mc.yandex.ru/watch/${METRIKA_ID}" style="position:absolute; left:-9999px;" alt="" /></div></noscript>`
 
 const ORG = {
   '@type': 'ProfessionalService',
@@ -189,6 +206,9 @@ export default defineConfig({
       ld(articleLd(p, content)),
     ]
   },
+
+  transformHtml: (html) =>
+    html.replace('</head>', `${METRIKA}\n</head>`).replace(/<body[^>]*>/, (body) => `${body}\n${METRIKA_NOSCRIPT}`),
 
   // lastmod в sitemap.xml берётся из истории git
   lastUpdated: true,

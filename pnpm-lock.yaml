@@ -185,9 +185,6 @@ importers:
 
   .:
     devDependencies:
-      '@hywax/vitepress-yandex-metrika':
-        specifier: ^1.0.0
-        version: 1.0.0(vitepress@1.6.4(@algolia/client-search@5.65.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3))
       '@nolebase/vitepress-plugin-og-image':
         specifier: ^2.21.1
         version: 2.21.1(vitepress@1.6.4(@algolia/client-search@5.65.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3))
@@ -472,11 +469,6 @@ packages:
     engines: {node: '>=12'}
     cpu: [x64]
     os: [win32]
-
-  '@hywax/vitepress-yandex-metrika@1.0.0':
-    resolution: {integrity: sha512-vhUStdPAliWuR6and8lL2mPGTyjcf4S4hEwcBG1Df38hYVJvrBRE88xB3gzn7UN6yPP8+85pWDpUN72CMTV95A==}
-    peerDependencies:
-      vitepress: ^1.6.3
 
   '@iconify-json/simple-icons@1.2.104':
     resolution: {integrity: sha512-WBozLa9oBsb6XuY+lnH7maIiYmabee0k276PvVVw+34oGAXNRnfJeilEOB4iQs2wFNU/8M/vQFVy66SHGJaDRw==}
@@ -2252,10 +2244,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.21.5':
     optional: true
-
-  '@hywax/vitepress-yandex-metrika@1.0.0(vitepress@1.6.4(@algolia/client-search@5.65.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3))':
-    dependencies:
-      vitepress: 1.6.4(@algolia/client-search@5.65.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
 
   '@iconify-json/simple-icons@1.2.104':
     dependencies:
