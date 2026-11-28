@@ -10,6 +10,7 @@ input, textarea, button { font-family: inherit; }
 .cta-ghost:hover { border-color: #0E1116 !important; }
 .nav-cta:hover { background: #0E1116 !important; color: #FBFAF8 !important; }
 .intent-opt { text-align: left; cursor: pointer; width: 100%; display: block; background: transparent; border: none; border-top: 1px solid #E2DFDA; border-left: 3px solid transparent; padding: 16px 0 16px 15px; border-radius: 0; }
+.lead-input:user-invalid, .lead-input[aria-invalid="true"] { border-bottom-color: #B45309 !important; }
 .intent-opt[aria-pressed="true"] { border-top-color: #0E1116; border-left-color: #1B4DE4; }
 @media (max-width: 1100px) { .v2-nav-wide { display: none !important; } }
 @media (min-width: 1101px) { .v2-nav-slim { display: none !important; } }
