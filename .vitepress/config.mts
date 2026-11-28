@@ -160,14 +160,15 @@ export default defineConfig({
     // «AGENTS.md» и «CLAUDE.md» в тексте не должны становиться ссылками
     linkify: false,
     headers: { level: [2] },
-    anchor: { level: [2], permalink: false as any, tabIndex: false },
+    // id только у h2, без ссылок-якорей рядом с заголовками
+    anchor: { level: [2], permalink: () => {}, tabIndex: false },
     externalLinks: { target: '_blank', rel: 'noopener' },
     codeCopyButtonTitle: 'Скопировать',
     config(md) {
       const blocks: Record<string, string> = { faq: 'a-faq', prx: 'a-prx', note: 'a-note', copy: 'a-copyblock' }
       for (const [name, cls] of Object.entries(blocks)) {
         md.use(container, name, {
-          render: (tokens: any[], idx: number) => (tokens[idx].nesting === 1 ? `<div class="${cls}">\n` : '</div>\n'),
+          render: (tokens: { nesting: number }[], idx: number) => (tokens[idx].nesting === 1 ? `<div class="${cls}">\n` : '</div>\n'),
         })
       }
       md.renderer.rules.table_open = () => '<div class="a-tbl"><table>\n'

@@ -7,6 +7,7 @@ pnpm install
 pnpm dev      # локальный сервер
 pnpm build    # сборка в .vitepress/dist
 pnpm preview  # просмотр сборки
+pnpm typecheck  # проверка типов (vue-tsc), идёт и в CI перед сборкой
 ```
 
 ## Где что лежит
@@ -14,6 +15,7 @@ pnpm preview  # просмотр сборки
 - `src/index.md` — лендинг, вёрстка в `.vitepress/theme/components/Landing.vue`.
 - `src/<slug>/index.md` — статьи. Во frontmatter: `title`, `h1`, `crumb`, `description`, `lead`, `date`, `modified`, `read`, `about`, `related`.
 - Блоки в статьях: `::: faq` (вопросы, из них собирается FAQPage), `::: prx`, `::: note`, `::: copy` (код с кнопкой копирования), компоненты `<Catalog />` и `<ReadinessCheck />`.
+- Форма заявки — `.vitepress/theme/components/RequestForm.vue` на [TanStack Form](https://tanstack.com/form), схема и тип заявки — `.vitepress/theme/lead.ts` (zod).
 - `.vitepress/site.ts` — группы материалов для каталога, `llms.txt` и картинок превью.
 - `src/public/` — статика: иконки, фото, `robots.txt`, `CNAME`, `.well-known/`.
 
