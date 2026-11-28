@@ -1,0 +1,14 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#FBFAF8"/>
+  <rect width="1200" height="8" fill="#1B4DE4"/>
+  <text x="80" y="104" font-family="Geist" font-size="34" font-weight="600" fill="#0E1116">{{siteName}}</text>
+  <text x="80" y="148" font-family="JetBrains Mono" font-size="22" font-weight="500" fill="#1B4DE4">{{category}}</text>
+  <g font-family="Geist" font-size="64" font-weight="500" fill="#0E1116" letter-spacing="-1">
+    <text x="80" y="296">{{line1}}</text>
+    <text x="80" y="372">{{line2}}</text>
+    <text x="80" y="448">{{line3}}</text>
+  </g>
+  <rect x="80" y="533" width="1040" height="2" fill="#E2DFDA"/>
+  <text x="80" y="580" font-family="JetBrains Mono" font-size="22" fill="#5B646E">praxor.ru</text>
+  <text x="1120" y="580" text-anchor="end" font-family="JetBrains Mono" font-size="22" fill="#5B646E">AI SDLC для инженерных команд</text>
+</svg>

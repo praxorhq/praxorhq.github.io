@@ -1,0 +1,21 @@
+{
+  "name": "praxor-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@hywax/vitepress-yandex-metrika": "^1.0.0",
+    "@nolebase/vitepress-plugin-og-image": "^2.21.1",
+    "geist": "^1.9.2",
+    "gray-matter": "^4.0.3",
+    "markdown-it-container": "^4.0.0",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-llms": "^1.15.0",
+    "vitepress-plugin-rss": "^0.4.6"
+  },
+  "packageManager": "pnpm@12.23.0"
+}
