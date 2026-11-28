@@ -5,7 +5,7 @@ export const METRIKA_ID = 112577477
 
 // Группы материалов: каталог на /ai-sdlc/, страница 404 и llms.txt
 export const CATALOG: [string, string[]][] = [
-  ['Внедрение', ['vnedrenie-ii-v-razrabotku']],
+  ['Внедрение', ['vnedrenie-ii-v-razrabotku', 'ai-pilot-templates']],
   ['Подход', ['harness-engineering', 'spec-driven-development', 'agentic-development', 'context-engineering', 'multi-agent-development']],
   ['Практики', ['agents-md', 'agents-md-templates', 'claude-md', 'ai-code-review', 'ai-test-generation', 'llm-gateway']],
   ['Метрики', ['dora-metrics', 'ai-impact-metrics']],

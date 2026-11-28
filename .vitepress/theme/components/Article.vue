@@ -21,7 +21,8 @@ function ruDate(iso: string) {
   <div class="a-wrap">
     <nav class="a-crumbs" aria-label="Хлебные крошки"><a href="/">Праксор</a> / <template v-if="!isHub"><a href="/ai-sdlc/">AI SDLC</a> / </template><span>{{ frontmatter.crumb }}</span></nav>
     <h1 class="a-h1">{{ frontmatter.h1 }}</h1>
-    <p class="a-lead">{{ frontmatter.lead }}</p>
+    <!-- в lead бывают ссылки -->
+    <p class="a-lead" v-html="frontmatter.lead"></p>
     <div class="a-meta">Обновлено {{ ruDate(updated) }}, {{ frontmatter.read }} мин чтения</div>
     <div class="a-grid">
     <nav class="a-toc" aria-label="Содержание">
