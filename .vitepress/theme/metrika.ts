@@ -18,7 +18,6 @@ export function trackPageViews(router: Router) {
     const referer = current
     current = url
     await nextTick() // VitePress к этому моменту обновит document.title
-    const ym = (window as any).ym
-    if (typeof ym === 'function') ym(METRIKA_ID, 'hit', url, { title: document.title, referer })
+    window.ym?.(METRIKA_ID, 'hit', url, { title: document.title, referer })
   }
 }
