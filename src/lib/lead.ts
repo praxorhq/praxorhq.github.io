@@ -37,7 +37,10 @@ export interface LeadPayload {
   utm_content: string
 }
 
-export function toPayload(lead: Lead, meta: { pageUrl: string; landingVersion: string; utm: Record<string, string> }): LeadPayload {
+export function toPayload(
+  lead: Lead,
+  meta: { pageUrl: string; landingVersion: string; utm: Record<string, string> },
+): LeadPayload {
   return {
     name: lead.name,
     company_role: lead.company,

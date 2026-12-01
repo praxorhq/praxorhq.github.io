@@ -19,12 +19,17 @@ export const HOME_LD = {
       email: 'hello@praxor.ru',
       logo: `${SITE}/icon-512.png`,
       image: `${SITE}/og-index.png`,
-      description: 'Выстраиваем AI SDLC: за 3 месяца внедряем AI-агентов в процесс разработки на пилотной команде и измеряем влияние на скорость и качество.',
+      description:
+        'Выстраиваем AI SDLC: за 3 месяца внедряем AI-агентов в процесс разработки на пилотной команде и измеряем влияние на скорость и качество.',
       areaServed: 'RU',
       knowsAbout: ['AI SDLC', 'Harness engineering', 'Агентная разработка', 'Spec-driven development', 'DORA-метрики'],
       founder: [
         { '@type': 'Person', name: 'Асхат Уразбаев', jobTitle: 'Сооснователь, стратегия и работа с топ-менеджментом' },
-        { '@type': 'Person', name: 'Кирилл Мокевнин', jobTitle: 'Сооснователь, инженерные практики и подготовка команд' },
+        {
+          '@type': 'Person',
+          name: 'Кирилл Мокевнин',
+          jobTitle: 'Сооснователь, инженерные практики и подготовка команд',
+        },
         { '@type': 'Person', name: 'Алексей Могильников', jobTitle: 'Сооснователь, архитектура AI-внедрений' },
         { '@type': 'Person', name: 'Сергей Липчанский', jobTitle: 'Сооснователь, управление внедрением' },
       ],
@@ -88,7 +93,11 @@ export function articleLd({ id, data: p, body = '' }: Article) {
   if (qa.length) {
     graph.push({
       '@type': 'FAQPage',
-      mainEntity: qa.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      mainEntity: qa.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
     })
   }
   return { '@context': 'https://schema.org', '@graph': graph }

@@ -49,7 +49,9 @@ export async function catalogGroups() {
 
 export async function llmsTxt() {
   const sections = (await catalogGroups()).map(({ title, articles }) =>
-    [`### ${title}`, '', ...articles.map((a) => `- [${a.data.title}](${mdUrl(a.id)}): ${a.data.description}`)].join('\n'),
+    [`### ${title}`, '', ...articles.map((a) => `- [${a.data.title}](${mdUrl(a.id)}): ${a.data.description}`)].join(
+      '\n',
+    ),
   )
   return [`# ${LLMS.title}`, `> ${LLMS.description}`, LLMS.details, '## Материалы', ...sections].join('\n\n') + '\n'
 }

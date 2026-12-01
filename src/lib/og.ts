@@ -11,7 +11,9 @@ const TEMPLATE = fs.readFileSync(path.join(OG_DIR, 'template.svg'), 'utf8')
 // resvg не умеет выбирать толщину у вариативного шрифта, поэтому Geist — статический файл из пакета geist.
 // Пакет не экспортирует файлы шрифтов через exports, берём их прямо из node_modules.
 const GEIST = path.resolve('node_modules/geist/dist/fonts/geist-sans')
-const FONTS = [path.join(GEIST, 'Geist-Regular.ttf'), path.join(OG_DIR, 'JetBrainsMono.ttf')].map((f) => fs.readFileSync(f))
+const FONTS = [path.join(GEIST, 'Geist-Regular.ttf'), path.join(OG_DIR, 'JetBrainsMono.ttf')].map((f) =>
+  fs.readFileSync(f),
+)
 
 const MAX_LINE = 28
 
