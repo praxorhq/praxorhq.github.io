@@ -3,12 +3,24 @@
 Сайт Праксора на [Astro](https://astro.build).
 
 ```sh
-pnpm install
+mise install    # инструменты из mise.toml: node, pnpm, hk и линтеры
+mise run setup  # зависимости и git-хуки
 pnpm dev        # локальный сервер
 pnpm build      # сборка в dist
 pnpm preview    # просмотр сборки
-pnpm typecheck  # проверка типов (astro check), идёт и в CI перед сборкой
+mise run check  # все проверки, тот же набор, что в CI
+mise run fix    # безопасные автоисправления (форматирование и т. п.)
 ```
+
+## Проверки
+
+Набор подобран по [Dev Quality Gates](https://github.com/mokevnin/dev-quality-gates), шаги описаны в `hk.pkl`:
+
+- при коммите, на изменённых файлах: oxfmt, Oxlint, Stylelint, typos, jactionlint, Betterleaks;
+- при push, на всём проекте: то же плюс типы (`astro check`) и Knip;
+- `mise run check` и CI (`.github/workflows/check.yml`, на каждый PR и раз в неделю): всё плюс OSV-Scanner, сборка и проверка ссылок в собранном сайте (lychee).
+
+Исключения узкие и с причиной: `knip.jsonc`, `lychee.toml`, комментарий `stylelint-disable` в `src/styles/global.css`.
 
 ## Где что лежит
 

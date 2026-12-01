@@ -5,7 +5,6 @@ import markdoc from '@astrojs/markdoc'
 import sitemap from '@astrojs/sitemap'
 import { SITE } from './src/site'
 
-
 // lastmod в sitemap.xml — дата последнего коммита в исходник страницы
 function lastCommit(url: string): string | undefined {
   const slug = new URL(url).pathname.replace(/^\/|\/$/g, '')

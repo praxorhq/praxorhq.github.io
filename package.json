@@ -8,6 +8,12 @@
     "preview": "astro preview",
     "typecheck": "astro check"
   },
+  "dependencies": {
+    "@tanstack/react-form": "^1.33.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdoc": "^2.1.5",
@@ -21,13 +27,12 @@
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.13",
     "geist": "^1.9.2",
+    "knip": "^6.49.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-recommended": "^19.1.0",
     "typescript": "~6.0.3"
   },
-  "packageManager": "pnpm@12.23.0",
-  "dependencies": {
-    "@tanstack/react-form": "^1.33.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "zod": "^4.6.7"
-  }
+  "packageManager": "pnpm@12.23.0"
 }

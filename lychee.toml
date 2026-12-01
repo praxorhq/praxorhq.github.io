@@ -1,0 +1,23 @@
+# Проверка ссылок в собранном сайте (dist). GITHUB_TOKEN берётся из окружения.
+max_concurrency = 8
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+cache = true
+max_cache_age = "1d"
+accept = ["200..=204", "429"]
+# якоря (#id) во внутренних ссылках тоже проверяются
+include_fragments = "anchor-only"
+# /ai-sdlc/ → dist/ai-sdlc/index.html
+index_files = ["index.html"]
+exclude = [
+  # Боевые адреса: запрос к ним создаёт заявку в Make и визит в Метрике.
+  "^https://hook\\.eu1\\.make\\.com/",
+  "^https://mc\\.yandex\\.ru/",
+  # Сам сайт: новые страницы до деплоя отдают 404, внутренние ссылки проверяются по dist.
+  "^https://praxor\\.ru/",
+  # Отвечает автоматическим запросам 403 (защита от ботов), проверить ссылку так нельзя.
+  "^https://queue\\.acm\\.org/",
+  # Адрес-пример в коде статьи llm-gateway, не настоящая ссылка.
+  "^https://llm-gateway\\.internal\\.company\\.ru",
+]

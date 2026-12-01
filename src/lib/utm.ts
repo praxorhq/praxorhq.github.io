@@ -10,15 +10,20 @@ export function rememberUtm() {
     let any = false
     for (const f of UTM_FIELDS) {
       const v = q.get(f)
-      if (v) { fromUrl[f] = v; any = true }
+      if (v) {
+        fromUrl[f] = v
+        any = true
+      }
     }
     if (any && !localStorage.getItem(UTM_KEY)) localStorage.setItem(UTM_KEY, JSON.stringify(fromUrl))
-  } catch (e) {}
+  } catch {}
 }
 
 export function storedUtm(): Record<string, string> {
   let stored: Record<string, string> = {}
-  try { stored = JSON.parse(localStorage.getItem(UTM_KEY) || '{}') || {} } catch (e) {}
+  try {
+    stored = JSON.parse(localStorage.getItem(UTM_KEY) || '{}') || {}
+  } catch {}
   const out: Record<string, string> = {}
   for (const f of UTM_FIELDS) out[f] = stored[f] || ''
   return out

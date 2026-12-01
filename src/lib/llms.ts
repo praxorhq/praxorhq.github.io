@@ -4,7 +4,7 @@ import { SITE, HUB, CATALOG } from '../site'
 
 // llms.txt, llms-full.txt и markdown-версии статей (/<slug>.md) для LLM
 
-export const LLMS = {
+const LLMS = {
   title: 'Праксор',
   description:
     'Праксор выстраивает AI SDLC в инженерных командах: за 3 месяца внедряет AI-агентов в процесс разработки на пилотной команде и измеряет эффект DORA-метриками и AI-метриками против стартового замера.',
@@ -24,6 +24,9 @@ const plain = (body: string) =>
 
 const stripHtml = (html: string) => html.replace(/<[^>]+>/g, '')
 
+// В markdown-версии нет якорей заголовков, поэтому ссылки на разделы (#id) ведут на HTML-страницу
+const absoluteAnchors = (md: string, id: string) => md.replaceAll('](#', `](${SITE}/${id}/#`)
+
 export function articleMarkdown({ id, data, body = '' }: Article) {
   return [
     '---',
@@ -35,13 +38,13 @@ export function articleMarkdown({ id, data, body = '' }: Article) {
     '',
     stripHtml(data.lead),
     '',
-    plain(body),
+    absoluteAnchors(plain(body), id),
     '',
   ].join('\n')
 }
 
 // Статьи в порядке каталога: сначала обзор, потом группы
-export async function catalogGroups() {
+async function catalogGroups() {
   const articles = new Map((await getCollection('articles')).map((a) => [a.id, a]))
   const groups: [string, string[]][] = [['Компания', [HUB]], ...CATALOG]
   return groups.map(([title, ids]) => ({ title, articles: ids.flatMap((id) => articles.get(id) ?? []) }))
@@ -49,7 +52,9 @@ export async function catalogGroups() {
 
 export async function llmsTxt() {
   const sections = (await catalogGroups()).map(({ title, articles }) =>
-    [`### ${title}`, '', ...articles.map((a) => `- [${a.data.title}](${mdUrl(a.id)}): ${a.data.description}`)].join('\n'),
+    [`### ${title}`, '', ...articles.map((a) => `- [${a.data.title}](${mdUrl(a.id)}): ${a.data.description}`)].join(
+      '\n',
+    ),
   )
   return [`# ${LLMS.title}`, `> ${LLMS.description}`, LLMS.details, '## Материалы', ...sections].join('\n\n') + '\n'
 }
