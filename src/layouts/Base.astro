@@ -1,0 +1,102 @@
+---
+import SiteNav from '../components/SiteNav.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import { SITE, METRIKA_ID } from '../site'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+  home?: boolean
+  // на 404 формы нет, поэтому «Оставить заявку» ведёт на главную
+  notFound?: boolean
+  // без og-тегов, canonical и разметки (404)
+  og?: {
+    title: string
+    description: string
+    type: 'website' | 'article'
+    // путь страницы: /, /claude-md/
+    path: string
+    // article:published_time и article:modified_time
+    published?: string
+    modified?: string
+  }
+  ld?: object
+  // markdown-версия страницы для LLM
+  markdown?: string
+}
+
+const { title, description, home = false, notFound = false, og, ld, markdown } = Astro.props
+const requestHref = notFound ? '/#request' : '#request'
+const url = og && `${SITE}${og.path}`
+const ogImage = og && `${SITE}${og.path}og-index.png`
+
+// Счётчик Метрики только в production-сборке. Каждая страница — полная загрузка,
+// поэтому init сам считает просмотр, отдельный учёт переходов не нужен.
+const metrika = import.meta.env.PROD
+const metrikaInit = `(function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}', 'ym');
+
+    ym(${METRIKA_ID}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#FBFAF8" />
+    <link rel="alternate" type="application/rss+xml" title="Праксор — материалы об AI SDLC" href={`${SITE}/feed.xml`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+    {notFound && <meta name="robots" content="noindex" />}
+    {og && (
+      <Fragment>
+        <link rel="canonical" href={url} />
+        <meta property="og:title" content={og.title} />
+        <meta property="og:description" content={og.description} />
+        <meta property="og:type" content={og.type} />
+        <meta property="og:url" content={url} />
+        <meta property="og:site_name" content="Праксор" />
+        <meta property="og:locale" content="ru_RU" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={ogImage} />
+        {og.published && <meta property="article:published_time" content={og.published} />}
+        {og.modified && <meta property="article:modified_time" content={og.modified} />}
+      </Fragment>
+    )}
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    {markdown && <link rel="describedby" href="/llms.txt" />}
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld, null, 1)} />}
+    {metrika && <script is:inline set:html={metrikaInit} />}
+  </head>
+  <body>
+    {metrika && (
+      <noscript><div><img src={`https://mc.yandex.ru/watch/${METRIKA_ID}`} style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    )}
+    <div style="font-family: 'Geist', -apple-system, system-ui, 'Segoe UI', Helvetica, sans-serif; background: #FBFAF8; color: #0E1116; min-height: 100vh; overflow-x: hidden;">
+      <SiteNav home={home} requestHref={requestHref} />
+      <slot />
+      <SiteFooter requestHref={requestHref} />
+    </div>
+    <script>
+      import { rememberUtm } from '../lib/utm'
+      // UTM-метки первого визита запоминаем на любой странице входа
+      rememberUtm()
+    </script>
+  </body>
+</html>

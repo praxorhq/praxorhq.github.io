@@ -1,0 +1,19 @@
+---
+// {% copy %}: блок кода с кнопкой «Скопировать»
+---
+
+<div class="a-copyblock">
+  <button type="button" class="copy">Скопировать</button>
+  <slot />
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.a-copyblock > button.copy')) {
+    button.addEventListener('click', async () => {
+      const code = button.parentElement?.querySelector('pre')?.textContent ?? ''
+      await navigator.clipboard.writeText(code)
+      button.textContent = 'Скопировано'
+      setTimeout(() => (button.textContent = 'Скопировать'), 2000)
+    })
+  }
+</script>

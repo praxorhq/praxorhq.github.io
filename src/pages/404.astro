@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'
+import Catalog from '../components/Catalog.astro'
+---
+
+<Base title="Страница не найдена — Праксор" description="Такой страницы нет" notFound>
+  <main>
+    <div class="a-wrap">
+      <h1 class="a-h1">Такой страницы нет</h1>
+      <p class="a-lead">Возможно, в адресе опечатка или страницу перенесли. Начните с <a href="/">главной</a> или выберите материал ниже.</p>
+      <article class="a-body" style="max-width: 70ch; margin-top: 48px;">
+        <h2 id="all">Все материалы</h2>
+        <Catalog />
+      </article>
+    </div>
+  </main>
+</Base>

@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-
-# Яндекс: не считать адреса с UTM-метками отдельными страницами
-User-agent: Yandex
-Allow: /
-Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term
-
-Sitemap: https://praxor.ru/sitemap.xml

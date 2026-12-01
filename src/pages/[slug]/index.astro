@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content'
+import type { Article } from '../../content.config'
+import Base from '../../layouts/Base.astro'
+import Related from '../../components/Related.astro'
+import RequestForm from '../../components/RequestForm.vue'
+import { HUB } from '../../site'
+import { articleLd } from '../../lib/seo'
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles')
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }))
+}
+
+const { article } = Astro.props as { article: Article }
+const { id, data } = article
+const { Content, headings } = await render(article)
+const isHub = id === HUB
+const updated = data.modified ?? data.date
+
+const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+function ruDate(iso: string) {
+  const [y, m, d] = iso.split('-')
+  return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`
+}
+---
+
+<Base
+  title={`${data.title} — Праксор`}
+  description={data.description}
+  og={{
+    title: `${data.title} — Праксор`,
+    description: data.description,
+    type: 'article',
+    path: `/${id}/`,
+    published: data.date,
+    modified: updated,
+  }}
+  ld={articleLd(article)}
+  markdown={`/${id}.md`}
+>
+  <main>
+    <div class="a-wrap">
+      <nav class="a-crumbs" aria-label="Хлебные крошки"><a href="/">Праксор</a> / {!isHub && <Fragment><a href={`/${HUB}/`}>AI SDLC</a> / </Fragment>}<span>{data.crumb}</span></nav>
+      <h1 class="a-h1">{data.h1}</h1>
+      <p class="a-lead" set:html={data.lead} />
+      <div class="a-meta">Обновлено {ruDate(updated)}, {data.read} мин чтения</div>
+      <div class="a-grid">
+        <nav class="a-toc" aria-label="Содержание">
+          <div class="a-toc-t">Содержание</div>
+          {headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text.trim()}</a>)}
+        </nav>
+        <article class="a-body">
+          <Content />
+          {!isHub && <Related slugs={data.related} />}
+        </article>
+      </div>
+    </div>
+  </main>
+  <RequestForm client:load landingVersion="praxxor_v1_article" />
+</Base>
