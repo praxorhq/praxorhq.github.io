@@ -53,7 +53,7 @@ function text(node: Node): string {
 }
 
 // Вопросы для FAQPage — из блоков {% faq %}: заголовок h3 и первый абзац после него
-export function faq(body: string) {
+function faq(body: string) {
   const items: { q: string; a: string }[] = []
   for (const node of Markdoc.parse(body).walk()) {
     if (node.type !== 'tag' || node.tag !== 'faq') continue
