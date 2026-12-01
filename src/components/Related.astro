@@ -1,0 +1,16 @@
+---
+import { getEntries } from 'astro:content'
+
+interface Props {
+  slugs: string[]
+}
+
+const related = await getEntries(Astro.props.slugs.map((id) => ({ collection: 'articles' as const, id })))
+---
+
+{related.length > 0 && (
+  <div class="a-next">
+    <div class="a-next-t">Читать дальше</div>
+    {related.map((a) => <a href={`/${a.id}/`}>{a.data.h1}<span>{a.data.description}</span></a>)}
+  </div>
+)}

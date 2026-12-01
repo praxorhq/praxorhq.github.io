@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'
+import Landing from '../components/Landing.astro'
+import RequestForm from '../components/RequestForm.vue'
+import { HOME } from '../site'
+import { HOME_LD } from '../lib/seo'
+---
+
+<Base
+  title={HOME.title}
+  description={HOME.description}
+  home
+  og={{ title: HOME.title, description: HOME.ogDescription, type: 'website', path: '/' }}
+  ld={HOME_LD}
+>
+  <Landing />
+  {/* landing_version отличает заявки с лендинга от заявок со статей */}
+  <RequestForm client:load landingVersion="praxxor_v1" />
+</Base>

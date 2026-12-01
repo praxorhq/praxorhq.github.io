@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content'
+import { CATALOG } from '../site'
+
+// Все материалы по группам. Без обёртки: стили опираются на соседство с h2#all
+const articles = new Map((await getCollection('articles')).map((a) => [a.id, a.data]))
+---
+
+{CATALOG.map(([title, slugs]) => (
+  <div class="a-next">
+    <div class="a-next-t">{title}</div>
+    {slugs.flatMap((s) => {
+      const a = articles.get(s)
+      return a ? [<a href={`/${s}/`}>{a.h1}<span>{a.description}</span></a>] : []
+    })}
+  </div>
+))}

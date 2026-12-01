@@ -1,32 +1,37 @@
 # praxor.ru
 
-Сайт Праксора на [VitePress](https://vitepress.dev) со своей темой.
+Сайт Праксора на [Astro](https://astro.build).
 
 ```sh
 pnpm install
-pnpm dev      # локальный сервер
-pnpm build    # сборка в .vitepress/dist
-pnpm preview  # просмотр сборки
-pnpm typecheck  # проверка типов (vue-tsc), идёт и в CI перед сборкой
+pnpm dev        # локальный сервер
+pnpm build      # сборка в dist
+pnpm preview    # просмотр сборки
+pnpm typecheck  # проверка типов (astro check и vue-tsc), идёт и в CI перед сборкой
 ```
 
 ## Где что лежит
 
-- `src/index.md` — лендинг, вёрстка в `.vitepress/theme/components/Landing.vue`.
-- `src/<slug>/index.md` — статьи. Во frontmatter: `title`, `h1`, `crumb`, `description`, `lead`, `date`, `modified`, `read`, `about`, `related`.
-- Блоки в статьях: `::: faq` (вопросы, из них собирается FAQPage), `::: prx`, `::: note`, `::: copy` (код с кнопкой копирования), компоненты `<Catalog />` и `<ReadinessCheck />`.
-- Форма заявки — `.vitepress/theme/components/RequestForm.vue` на [TanStack Form](https://tanstack.com/form), схема и тип заявки — `.vitepress/theme/lead.ts` (zod).
-- `.vitepress/site.ts` — группы материалов для каталога, `llms.txt` и картинок превью.
-- `src/public/` — статика: иконки, фото, `robots.txt`, `CNAME`, `.well-known/`.
+- `src/pages/index.astro` — лендинг, вёрстка в `src/components/Landing.astro`.
+- `src/content/articles/<slug>.mdoc` — статьи в [Markdoc](https://markdoc.dev). Поля frontmatter и их типы описаны схемой в `src/content.config.ts`: `title`, `h1`, `crumb`, `description`, `lead`, `date`, `modified`, `read`, `about`, `related`. Страница статьи — `src/pages/[slug]/index.astro`.
+- Разметка в статьях (теги объявлены в `markdoc.config.ts`):
+  - `## Заголовок {% #id %}` — якорь заголовка;
+  - `{% faq %}…{% /faq %}` — вопросы, из них собирается FAQPage;
+  - `{% prx %}`, `{% note %}` — врезки;
+  - `{% copy %}` — код с кнопкой копирования;
+  - `{% catalog /%}`, `{% readiness-check /%}` — каталог материалов и чек-лист готовности.
+- Форма заявки — `src/components/RequestForm.vue` на [TanStack Form](https://tanstack.com/form), схема и тип заявки — `src/lib/lead.ts` (zod).
+- `src/site.ts` — константы сайта и группы материалов для каталога и `llms.txt`.
+- `public/` — статика: иконки, фото, `robots.txt`, `CNAME`, `.well-known/`.
 
-Новая статья: создать `src/<slug>/index.md` и добавить slug в `CATALOG` в `.vitepress/site.ts`.
+Новая статья: создать `src/content/articles/<slug>.mdoc` и добавить slug в `CATALOG` в `src/site.ts`.
 
 ## Что собирается при билде
 
-- `sitemap.xml` — встроенный sitemap VitePress, `lastmod` из истории git.
-- `feed.xml` — RSS, [vitepress-plugin-rss](https://github.com/ATQQ/sugar-blog/tree/master/packages/vitepress-plugin-rss).
-- `llms.txt`, `llms-full.txt` и markdown-версии статей — [vitepress-plugin-llms](https://github.com/okineadev/vitepress-plugin-llms).
-- Картинки превью `og-index.png` — [@nolebase/vitepress-plugin-og-image](https://nolebase-integrations.ayaka.io/pages/en/integrations/vitepress-plugin-og-image/) по шаблону `.vitepress/og-template.svg`.
-- Яндекс Метрика: счётчик вставляется в HTML при сборке (`transformHtml`), переходы между страницами считает `.vitepress/theme/metrika.ts`. В `pnpm dev` счётчика нет.
+- `sitemap-index.xml` — [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/), `lastmod` из истории git (`astro.config.ts`).
+- `feed.xml` — RSS, [@astrojs/rss](https://docs.astro.build/en/recipes/rss/), эндпоинт `src/pages/feed.xml.ts`.
+- `llms.txt`, `llms-full.txt` и markdown-версии статей `/<slug>.md` — эндпоинты в `src/pages`, сборка текста в `src/lib/llms.ts`.
+- Картинки превью `og-index.png` — эндпоинты в `src/pages`, отрисовка шаблона `src/og/template.svg` через resvg в `src/lib/og.ts`.
+- Яндекс Метрика: счётчик в `src/layouts/Base.astro`, только в production-сборке. Каждый переход — полная загрузка страницы, просмотр считает сам счётчик.
 
-Деплой: GitHub Actions (`.github/workflows/deploy.yml`) публикует `.vitepress/dist` в GitHub Pages при пуше в `main`.
+Деплой: GitHub Actions (`.github/workflows/deploy.yml`) публикует `dist` в GitHub Pages при пуше в `main`.
