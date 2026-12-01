@@ -42,6 +42,14 @@ hooks {
       ["betterleaks"] = (Builtins.betterleaks) { scan = "staged" }
     }
   }
+  // Conventional Commits; в CI commitlint проверяет все коммиты PR
+  ["commit-msg"] {
+    steps {
+      ["commitlint"] {
+        check = "commitlint --edit {{commit_msg_file}}"
+      }
+    }
+  }
   ["pre-push"] {
     steps = push
   }

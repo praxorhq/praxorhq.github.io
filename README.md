@@ -16,9 +16,9 @@ mise run fix    # безопасные автоисправления (форм�
 
 Набор подобран по [Dev Quality Gates](https://github.com/mokevnin/dev-quality-gates), шаги описаны в `hk.pkl`:
 
-- при коммите, на изменённых файлах: oxfmt, Oxlint, Stylelint, typos, jactionlint, Betterleaks;
+- при коммите, на изменённых файлах: oxfmt, Oxlint, Stylelint, typos, jactionlint, Betterleaks; сообщение коммита — commitlint (Conventional Commits: `feat: …`, `fix(form): …`, описание по-русски со строчной буквы);
 - при push, на всём проекте: то же плюс типы (`astro check`) и Knip;
-- `mise run check` и CI (`.github/workflows/check.yml`, на каждый PR и раз в неделю): всё плюс OSV-Scanner, сборка и проверка ссылок в собранном сайте (lychee).
+- `mise run check` и CI (`.github/workflows/check.yml`, на каждый PR и раз в неделю): всё плюс OSV-Scanner, сборка и проверка ссылок в собранном сайте (lychee); в PR commitlint проверяет сообщения всех коммитов.
 
 Исключения узкие и с причиной: `knip.jsonc`, `lychee.toml`, комментарий `stylelint-disable` в `src/styles/global.css`.
 
