@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "ignoreDependencies": [
+    // шрифт для OG-картинок читается с диска по пути (src/lib/og.ts), импорта нет
+    "geist",
+    // запускаются из hk.pkl, Knip этот файл не читает (stylelint он видит по .stylelintrc.json)
+    "oxlint",
+    "oxfmt",
+  ],
+}

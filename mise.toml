@@ -1,0 +1,30 @@
+# Один тулчейн для разработки, git-хуков и CI: `mise install`, затем `mise run setup`.
+# Все проверки — `mise run check`, CI запускает её же.
+min_version = "2026.11.3"
+
+# oxlint, oxfmt, knip, stylelint ставятся через pnpm и запускаются из node_modules
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tools]
+node = "24"
+pnpm = "12.23.0"
+hk = { version = "2.15.0", workflow = "release.yml" }
+pkl = "0.33.1"
+typos = "1.52.2"
+lychee = "0.24.2"
+jactionlint = { version = "2.7.0", workflow = "release.yaml" }
+betterleaks = "1.10.1"
+osv-scanner = "2.7.1"
+
+[tasks.setup]
+description = "Поставить зависимости и git-хуки"
+run = ["pnpm install --frozen-lockfile", "hk install"]
+
+[tasks.check]
+description = "Все проверки, тот же набор, что в CI"
+run = "hk check --all"
+
+[tasks.fix]
+description = "Безопасные автоисправления"
+run = "hk fix --all"

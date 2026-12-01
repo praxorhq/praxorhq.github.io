@@ -1,0 +1,55 @@
+amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
+
+// Три уровня: коммит — быстрые проверки изменённых файлов, push — весь проект,
+// `mise run check` и CI — всё, включая сборку и проверки с сетью.
+
+local fast = new Mapping<String, Step> {
+  ["oxfmt"] = Builtins.oxfmt
+  ["oxlint"] = Builtins.ox_lint
+  ["stylelint"] = Builtins.stylelint
+  ["typos"] = Builtins.typos
+  ["jactionlint"] = Builtins.jactionlint
+}
+
+local push = (fast) {
+  ["typecheck"] {
+    glob = List("**/*.ts", "**/*.tsx", "**/*.astro", "**/*.mdoc", "tsconfig.json", "package.json")
+    check = "pnpm run --silent typecheck"
+  }
+  ["knip"] = Builtins.knip
+}
+
+local all = (push) {
+  // секреты во всех файлах (в хуке коммита — только в добавленных строках)
+  ["betterleaks"] = Builtins.betterleaks
+  ["osv-scanner"] = Builtins.osv_scanner
+  ["build"] {
+    check = "pnpm run --silent build"
+  }
+  // ссылки в собранном сайте: внутренние по dist, внешние по сети
+  ["links"] {
+    depends = List("build")
+    check = "lychee --config lychee.toml --no-progress --root-dir \"$PWD/dist\" dist"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = (fast) {
+      ["betterleaks"] = (Builtins.betterleaks) { scan = "staged" }
+    }
+  }
+  ["pre-push"] {
+    steps = push
+  }
+  ["check"] {
+    steps = all
+  }
+  ["fix"] {
+    fix = true
+    steps = fast
+  }
+}

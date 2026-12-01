@@ -1,4 +1,5 @@
 /* Общие стили сайта */
+/* stylelint-disable no-descending-specificity -- селекторы разных блоков (.a-crumbs, .a-toc, .a-body, .a-prx, .a-next, .a-check) не совпадают на одном элементе, порядок правил сгруппирован по блокам */
 html, body { margin: 0; padding: 0; background: #FBFAF8; }
 /* переход по якорю: цель не уходит под липкую шапку (60px) */
 html { scroll-padding-top: 84px; }
