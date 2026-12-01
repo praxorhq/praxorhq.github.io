@@ -2,16 +2,16 @@ import rss from '@astrojs/rss'
 import type { APIRoute } from 'astro'
 import { getCollection, render } from 'astro:content'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
-import vueServerRenderer from '@astrojs/vue/server.js'
+import reactServerRenderer from '@astrojs/react/server.js'
 import { SITE, HUB } from '../site'
 
 // RSS со статьями, новые сверху. Полный текст статьи рендерит Container API:
 // у Markdoc-контента нет готовой HTML-строки.
 export const GET: APIRoute = async () => {
   const container = await AstroContainer.create()
-  // в статьях есть Vue-компонент (чек-лист готовности)
-  container.addServerRenderer({ name: '@astrojs/vue', renderer: vueServerRenderer })
-  container.addClientRenderer({ name: '@astrojs/vue', entrypoint: '@astrojs/vue/client.js' })
+  // в статьях есть React-компонент (чек-лист готовности)
+  container.addServerRenderer({ name: '@astrojs/react', renderer: reactServerRenderer })
+  container.addClientRenderer({ name: '@astrojs/react', entrypoint: '@astrojs/react/client.js' })
   const articles = (await getCollection('articles')).sort((a, b) => b.data.date.localeCompare(a.data.date))
   return rss({
     title: 'Праксор — материалы об AI SDLC',

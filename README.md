@@ -7,7 +7,7 @@ pnpm install
 pnpm dev        # локальный сервер
 pnpm build      # сборка в dist
 pnpm preview    # просмотр сборки
-pnpm typecheck  # проверка типов (astro check и vue-tsc), идёт и в CI перед сборкой
+pnpm typecheck  # проверка типов (astro check), идёт и в CI перед сборкой
 ```
 
 ## Где что лежит
@@ -20,7 +20,7 @@ pnpm typecheck  # проверка типов (astro check и vue-tsc), идёт
   - `{% prx %}`, `{% note %}` — врезки;
   - `{% copy %}` — код с кнопкой копирования;
   - `{% catalog /%}`, `{% readiness-check /%}` — каталог материалов и чек-лист готовности.
-- Форма заявки — `src/components/RequestForm.vue` на [TanStack Form](https://tanstack.com/form), схема и тип заявки — `src/lib/lead.ts` (zod).
+- Форма заявки — `src/components/RequestForm.tsx` (React) на [TanStack Form](https://tanstack.com/form), схема и тип заявки — `src/lib/lead.ts` (zod).
 - `src/site.ts` — константы сайта и группы материалов для каталога и `llms.txt`.
 - `public/` — статика: иконки, фото, `robots.txt`, `CNAME`, `.well-known/`.
 

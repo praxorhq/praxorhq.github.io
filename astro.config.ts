@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process'
 import { defineConfig } from 'astro/config'
-import vue from '@astrojs/vue'
+import react from '@astrojs/react'
 import markdoc from '@astrojs/markdoc'
 import sitemap from '@astrojs/sitemap'
 import { SITE } from './src/site'
+
 
 // lastmod в sitemap.xml — дата последнего коммита в исходник страницы
 function lastCommit(url: string): string | undefined {
@@ -21,10 +22,7 @@ export default defineConfig({
   // значимы. Режим 'jsx' (по умолчанию с Astro 7) их бы съел.
   compressHTML: true,
   integrations: [
-    vue({
-      // тот же режим, что был в VitePress: пробелы между инлайновыми элементами значимы
-      template: { compilerOptions: { whitespace: 'preserve' } },
-    }),
+    react(),
     // ссылки на скачивание в ai-pilot-templates — обычный HTML
     markdoc({ allowHTML: true }),
     sitemap({
