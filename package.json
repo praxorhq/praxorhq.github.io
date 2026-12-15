@@ -23,7 +23,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
-    "@markdoc/markdoc": "^0.5.14",
+    "@markdoc/markdoc": "^0.7.0",
     "@resvg/resvg-wasm": "^2.6.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
