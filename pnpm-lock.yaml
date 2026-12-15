@@ -223,8 +223,8 @@ importers:
         specifier: ^21.3.0
         version: 21.3.0
       '@markdoc/markdoc':
-        specifier: ^0.5.14
-        version: 0.5.14(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^0.7.0
+        version: 0.7.0(@types/react@19.3.3)(react@19.3.1)
       '@resvg/resvg-wasm':
         specifier: ^2.6.2
         version: 2.6.2
@@ -857,6 +857,16 @@ packages:
 
   '@markdoc/markdoc@0.5.14':
     resolution: {integrity: sha512-3t0YGkTW+ZecVcJgX/5/RLYC6ufpBOW7W/D2OG6M5ctBYbiGQeZ3VCp5dle7T3ptHdKv5QBOg0742OBZOrRUIg==}
+    engines: {node: '>=14.7.0'}
+    peerDependencies:
+      '@types/react': '*'
+      react: '*'
+    peerDependenciesMeta:
+      react:
+        optional: true
+
+  '@markdoc/markdoc@0.7.0':
+    resolution: {integrity: sha512-ucOnEIfrIu6HePyZiWEDCXmDumXtxmvm6K/avyzurPqQD34VAYGAFnxz9Kxg5mXfPTMHcNxoWsmLyOZmYhWtiQ==}
     engines: {node: '>=14.7.0'}
     peerDependencies:
       '@types/react': '*'
@@ -3710,6 +3720,12 @@ snapshots:
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@markdoc/markdoc@0.5.14(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@types/react': 19.3.3
+    optionalDependencies:
+      react: 19.3.1
+
+  '@markdoc/markdoc@0.7.0(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@types/react': 19.3.3
     optionalDependencies:
